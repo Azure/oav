@@ -275,8 +275,8 @@ export default class Generator {
     type pathNode = string | number;
     type pathNodes = pathNode[];
 
-    const requestPaths = _.paths(example.parameters, { pathFormat: "array" }).map((v) =>
-      (v as pathNode[]).reverse()
+    const requestPaths: pathNodes[] = _.paths(example.parameters, { pathFormat: "array" }).map(
+      (v: pathNodes) => v.reverse()
     );
 
     /**
@@ -315,7 +315,12 @@ export default class Generator {
      */
     const res = _.mapValuesDeep(
       example.responses,
-      (value, key, parentValue, context) => {
+      (
+        value: unknown,
+        key: string | number,
+        parentValue: unknown,
+        context: { path?: pathNodes }
+      ) => {
         if (!parentValue) {
           log.warn(`parent is null`);
         }
