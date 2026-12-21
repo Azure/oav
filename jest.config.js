@@ -4,7 +4,19 @@
 module.exports = {
   transform: {
     "^.+\\.tsx?$": "ts-jest",
+    "^.+\\.js$": [
+      "ts-jest",
+      {
+        tsconfig: {
+          allowJs: true,
+          isolatedModules: true,
+          module: "commonjs",
+          moduleResolution: "node",
+        },
+      },
+    ],
   },
+  transformIgnorePatterns: ["node_modules/(?!(?:@inversifyjs/|inversify/))"],
   testEnvironment: "node",
   moduleFileExtensions: ["ts", "js", "json", "node"],
   moduleNameMapper: {},

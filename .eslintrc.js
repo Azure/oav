@@ -30,6 +30,11 @@ module.exports = {
     "plugin:import/warnings",
     "plugin:import/typescript",
   ],
+  settings: {
+    "import/resolver": {
+      typescript: true,
+    },
+  },
   rules: {
     "import/order": "error",
     "import/namespace": "off",
