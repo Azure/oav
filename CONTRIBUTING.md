@@ -11,7 +11,7 @@ All code submissions will be reviewed and tested by the team, and those that mee
 
 ## Getting the Code
 
-Make sure you're running Node.js 14+ and NPM 8+, to verify and upgrade NPM do:
+Make sure you're running Node.js 22.12+ and NPM 10+, to verify and upgrade NPM do:
 
 ```bash
 node --version
