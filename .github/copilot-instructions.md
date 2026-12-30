@@ -7,7 +7,7 @@ oav (openapi-validation-tools) is an npm package for validating Azure REST API s
 ## Build, Lint, and Test
 
 - **Install dependencies**: `npm ci`
-- **Build**: `npm run build` (runs TypeScript compiler, linting, and template copying in parallel)
+- **Build**: `npm run build` (runs TypeScript compiler, linting, and template copying)
 - **Lint**: `npm run lint`
 - **Lint with auto-fix**: `npm run lint-fix`
 - **Run all tests**: `npm test` (builds first, then runs Jest)

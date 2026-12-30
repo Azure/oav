@@ -20,7 +20,6 @@ import {
   readFile,
 } from "@azure-tools/openapi-tools-common";
 import * as amd from "@azure/openapi-markdown";
-import * as commonmark from "commonmark";
 import { log } from "./logging";
 
 /*
@@ -356,7 +355,9 @@ const safeLoad = (content: string) => {
 /**
  * @return return undefined indicates not found, otherwise return non-empty string.
  */
-export const getDefaultReadmeTag = (markDown: commonmark.Node): string | undefined => {
+export const getDefaultReadmeTag = (
+  markDown: ReturnType<typeof parseMarkdown>["markDown"]
+): string | undefined => {
   const startNode = markDown;
   const codeBlockMap = amd.getCodeBlocksAndHeadings(startNode);
   const latestHeader = "Basic Information";
