@@ -34,14 +34,24 @@
     "yargs": "^15.4.1"
   },
   "overrides": {
-    "copyfiles": {
-      "glob": "^9.3.5"
+    "@jest/reporters": {
+      "glob": "^15.0.9"
     },
-    "rimraf": {
-      "glob": "^9.3.5"
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.22"
+    },
+    "file-entry-cache": {
+      "flat-cache": "^4.0.1"
+    },
+    "jest-config": {
+      "glob": "^15.0.9"
+    },
+    "jest-runtime": {
+      "glob": "^15.0.9"
     },
     "test-exclude": {
-      "glob": "^9.3.5"
+      "glob": "^15.0.9",
+      "minimatch": "^11.0.22"
     }
   },
   "devDependencies": {
@@ -58,7 +68,6 @@
     "@types/yargs": "^11.1.2",
     "@typescript-eslint/eslint-plugin": "^8.44.1",
     "@typescript-eslint/parser": "^8.44.1",
-    "copyfiles": "^2.4.1",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^6.15.0",
     "eslint-import-resolver-typescript": "^4.4.5",
@@ -101,7 +110,7 @@
   ],
   "types": "./dist/index.d.ts",
   "scripts": {
-    "copy-templates": "copyfiles -V -E -u 1 lib/apiScenario/templates/* lib/templates/base*.mustache dist/lib",
+    "copy-templates": "node --experimental-strip-types ./eng/scripts/copyTemplates.ts",
     "build": "run-p tsc lint copy-templates",
     "tsc": "tsc",
     "lint": "DEBUG=eslint:eslint,eslint:linter eslint \"./lib/**/*.ts\" \"./test/**/*.ts\" \"./*.ts\"",
