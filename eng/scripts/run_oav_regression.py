@@ -4,7 +4,7 @@
 # It is intended to be used twice, with different invoking versions of oav.
 #
 # FOR COMPATIBILITY The script expects that:
-#   - node 16+ is on the PATH
+#   - node 22.12+ is on the PATH
 
 
 import glob

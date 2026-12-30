@@ -16,8 +16,8 @@ oav (openapi-validation-tools) is an npm package for validating Azure REST API s
 
 ## Language and Framework
 
-- **TypeScript** with strict mode, targeting ES2018, using CommonJS modules
-- **Node.js** >= 20
+- **TypeScript** with strict mode, targeting ES2023, using CommonJS modules
+- **Node.js** >= 22.12.0
 - **Dependency injection** via inversify with decorators (`experimentalDecorators` and `emitDecoratorMetadata` enabled)
 
 ## Coding Conventions
